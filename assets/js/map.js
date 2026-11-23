@@ -8,36 +8,30 @@
 	const result = document.getElementById('map-result');
 	const stations = [...map.querySelectorAll('.charging-station')];
 	const svgNamespace = 'http://www.w3.org/2000/svg';
-	const unitsPerKilometre = 600 / 1500;
+	// South East Queensland, stylised: 600 map units ≈ 430 km across.
+	// Distances are schematic — tuned so Brisbane–Gold Coast reads
+	// about 95 km and Brisbane–Gympie about 155 km — not survey km.
+	const unitsPerKilometre = 1.4;
 	const nodes = {
-		mountisa: { x: 81, y: 146 },
-		cloncurry: { x: 153, y: 151 },
-		winton: { x: 233, y: 190 },
-		juliaCreek: { x: 222, y: 147 },
-		charters: { x: 284, y: 128 },
-		hughenden: { x: 306, y: 170 },
-		longreach: { x: 280, y: 245 },
-		barcaldine: { x: 326, y: 232 },
-		springsure: { x: 367, y: 278 },
-		charleville: { x: 318, y: 320 },
-		roma: { x: 395, y: 302 },
-		toowoomba: { x: 468, y: 330 },
-		warwick: { x: 480, y: 350 },
-		brisbane: { x: 548, y: 360 },
-		gympie: { x: 516, y: 315 },
-		maryborough: { x: 526, y: 294 },
-		bundaberg: { x: 500, y: 278 },
-		biloela: { x: 445, y: 245 },
-		rockhampton: { x: 480, y: 218 },
-		emerald: { x: 382, y: 242 },
-		alpha: { x: 342, y: 275 },
-		nebo: { x: 423, y: 190 },
-		sarina: { x: 455, y: 170 },
-		mackay: { x: 445, y: 145 },
-		cardwell: { x: 414, y: 120 },
-		townsville: { x: 405, y: 90 },
-		cairnsSouth: { x: 378, y: 52 },
-		cairns: { x: 385, y: 20 }
+		kingaroy: { x: 150, y: 80 },
+		gympie: { x: 360, y: 35 },
+		noosa: { x: 475, y: 65 },
+		maroochydore: { x: 470, y: 105 },
+		caloundra: { x: 485, y: 135 },
+		kilcoy: { x: 335, y: 140 },
+		caboolture: { x: 440, y: 170 },
+		esk: { x: 300, y: 195 },
+		dalby: { x: 55, y: 185 },
+		gatton: { x: 265, y: 245 },
+		toowoomba: { x: 185, y: 245 },
+		ipswich: { x: 390, y: 255 },
+		brisbane: { x: 460, y: 230 },
+		logan: { x: 505, y: 265 },
+		boonah: { x: 365, y: 310 },
+		beaudesert: { x: 450, y: 310 },
+		goldCoast: { x: 560, y: 315 },
+		coolangatta: { x: 575, y: 335 },
+		warwick: { x: 205, y: 350 }
 	};
 	const edges = [];
 	let origin;
@@ -52,19 +46,26 @@
 		}
 	}
 
-	addRoads([
-		'cairns', 'cairnsSouth', 'townsville', 'cardwell', 'mackay',
-		'sarina', 'rockhampton', 'bundaberg', 'maryborough', 'gympie', 'brisbane'
-	], 'highway');
-	addRoads(['mountisa', 'cloncurry', 'winton', 'longreach', 'barcaldine', 'alpha', 'emerald', 'rockhampton'], 'regional');
-	addRoads(['mountisa', 'cloncurry', 'juliaCreek', 'charters', 'hughenden', 'townsville'], 'regional');
-	addRoads(['longreach', 'charleville', 'roma', 'toowoomba', 'warwick', 'brisbane'], 'regional');
-	addRoads(['emerald', 'springsure', 'roma'], 'regional');
-	addRoads(['emerald', 'nebo', 'mackay'], 'regional');
-	addRoads(['rockhampton', 'biloela', 'bundaberg'], 'regional');
-	addRoads(['bundaberg', 'maryborough', 'toowoomba']);
-	addRoads(['winton', 'juliaCreek', 'hughenden']);
-	addRoads(['longreach', 'hughenden'], 'regional');
+	// Bruce Highway / M1 — Gympie to Coolangatta via Caboolture, Brisbane, Logan and the Gold Coast.
+	addRoads(['gympie', 'caboolture', 'brisbane', 'logan', 'goldCoast', 'coolangatta'], 'highway');
+	// Warrego Highway — Brisbane to Dalby via Ipswich, Gatton and Toowoomba.
+	addRoads(['brisbane', 'ipswich', 'gatton', 'toowoomba', 'dalby'], 'highway');
+	// Sunshine Coast — Caboolture to Noosa via Caloundra and Maroochydore.
+	addRoads(['caboolture', 'caloundra', 'maroochydore', 'noosa'], 'regional');
+	// D'Aguilar Highway / Bunya Highway — Caboolture to Gympie via Kilcoy and Kingaroy.
+	addRoads(['caboolture', 'kilcoy', 'kingaroy', 'gympie'], 'regional');
+	// Brisbane Valley Highway — Ipswich to Kilcoy via Esk, and Esk to Toowoomba.
+	addRoads(['ipswich', 'esk', 'kilcoy'], 'regional');
+	addRoads(['esk', 'toowoomba'], 'regional');
+	// Cunningham Highway — Ipswich to Warwick.
+	addRoads(['ipswich', 'warwick'], 'regional');
+	// New England Highway — Toowoomba to Warwick.
+	addRoads(['toowoomba', 'warwick'], 'regional');
+	// Ipswich–Boonah–Beaudesert, and Mount Lindesay Highway — Brisbane to Warwick via Beaudesert.
+	addRoads(['ipswich', 'boonah', 'beaudesert'], 'regional');
+	addRoads(['brisbane', 'beaudesert', 'warwick'], 'regional');
+	// Beaudesert Road — Logan to Beaudesert.
+	addRoads(['logan', 'beaudesert'], 'regional');
 
 	stations.forEach(station => {
 		const node = nodes[station.dataset.node];
@@ -72,27 +73,110 @@
 		station.setAttribute('transform', `translate(${node.x} ${node.y})`);
 	});
 
-	function pointOnEdge(edge, fraction) {
-		const start = nodes[edge.from];
-		const end = nodes[edge.to];
+	// Roads are gentle curves, not straight chords between towns.
+	// Each edge is a quadratic Bezier: the control point sits off the
+	// straight chord, perpendicular to it, so the road bows to one side.
+	// The bow is small and its direction comes from a low-frequency
+	// field over the map, so roads in the same area bow the same way
+	// instead of zig-zagging. Distances, snapping and the in-range
+	// highlight all follow the curve, so the green overlay sits on
+	// the road it describes.
+	const curveSamples = 32;
+
+	function bezierPoint(start, control, end, t) {
+		const u = 1 - t;
 		return {
-			x: start.x + (end.x - start.x) * fraction,
-			y: start.y + (end.y - start.y) * fraction
+			x: u * u * start.x + 2 * u * t * control.x + t * t * end.x,
+			y: u * u * start.y + 2 * u * t * control.y + t * t * end.y
 		};
 	}
 
-	function pathElement(className, start, end) {
+	function edgeCurve(edge) {
+		if (edge.curve) return edge.curve;
+		const start = nodes[edge.from];
+		const end = nodes[edge.to];
+		const dx = end.x - start.x;
+		const dy = end.y - start.y;
+		const straightLength = Math.hypot(dx, dy);
+		const midX = (start.x + end.x) / 2;
+		const midY = (start.y + end.y) / 2;
+		// Peak bow, in map units: ~5% of the road's length, at least 2
+		// so short hops still bend a little, at most 6. Kept small
+		// on purpose — a bigger bow makes the roads leave each town
+		// at a sharp angle and the map turns into loops.
+		const bow = Math.min(6, Math.max(2, straightLength * 0.05));
+		const field = Math.sin(midX * 0.012 + midY * 0.008);
+		const sign = field >= 0 ? 1 : -1;
+		// The curve's peak sits halfway between the chord and the
+		// control point, so the control point is offset by twice the bow.
+		const control = {
+			x: midX + (-dy / straightLength) * sign * bow * 2,
+			y: midY + (dx / straightLength) * sign * bow * 2
+		};
+		const points = [];
+		let totalLength = 0;
+		for (let i = 0; i <= curveSamples; i++) {
+			const point = bezierPoint(start, control, end, i / curveSamples);
+			if (i > 0) totalLength += Math.hypot(point.x - points[i - 1].x, point.y - points[i - 1].y);
+			points.push({ ...point, length: totalLength });
+		}
+		edge.curve = { start, control, end, points, length: totalLength };
+		return edge.curve;
+	}
+
+	function edgeLength(edge) {
+		return edgeCurve(edge).length;
+	}
+
+	function edgePath(edge) {
+		const { start, control, end } = edgeCurve(edge);
+		return `M${start.x} ${start.y}Q${control.x} ${control.y} ${end.x} ${end.y}`;
+	}
+
+	// Point on a road, by fraction of its curved length (0 = start town, 1 = end town).
+	function pointOnEdge(edge, fraction) {
+		const { points, length } = edgeCurve(edge);
+		const target = Math.max(0, Math.min(1, fraction)) * length;
+		for (let i = 1; i < points.length; i++) {
+			if (points[i].length >= target) {
+				const prev = points[i - 1];
+				const segment = points[i].length - prev.length || 1;
+				const f = (target - prev.length) / segment;
+				return { x: prev.x + (points[i].x - prev.x) * f, y: prev.y + (points[i].y - prev.y) * f };
+			}
+		}
+		return points[points.length - 1];
+	}
+
+	// Path following the curve between two length-fractions, as a
+	// polyline through the sampled points (close enough to the curve
+	// that the in-range highlight sits on the road).
+	function subPath(edge, fromFraction, toFraction) {
+		const start = pointOnEdge(edge, fromFraction);
+		const end = pointOnEdge(edge, toFraction);
+		const { points, length } = edgeCurve(edge);
+		let d = `M${start.x} ${start.y}`;
+		points.forEach(point => {
+			const fraction = point.length / length;
+			if (fraction > fromFraction && fraction < toFraction) d += `L${point.x} ${point.y}`;
+		});
+		d += `L${end.x} ${end.y}`;
+		return d;
+	}
+
+	function pathElement(className, d) {
 		const path = document.createElementNS(svgNamespace, 'path');
 		path.setAttribute('class', className);
-		path.setAttribute('d', `M${start.x} ${start.y}L${end.x} ${end.y}`);
+		path.setAttribute('d', d);
 		return path;
 	}
 
 	edges.forEach(edge => {
 		const roadClass = ` is-${edge.type}`;
+		const d = edgePath(edge);
 		roadNetwork.append(
-			pathElement(`road-segment${roadClass}`, nodes[edge.from], nodes[edge.to]),
-			pathElement(`road-line${roadClass}`, nodes[edge.from], nodes[edge.to])
+			pathElement(`road-segment${roadClass}`, d),
+			pathElement(`road-line${roadClass}`, d)
 		);
 	});
 
@@ -101,19 +185,25 @@
 		let nearestDistance = Infinity;
 
 		edges.forEach((edge, index) => {
-			const start = nodes[edge.from];
-			const end = nodes[edge.to];
-			const dx = end.x - start.x;
-			const dy = end.y - start.y;
-			const fraction = Math.max(0, Math.min(1,
-				((point.x - start.x) * dx + (point.y - start.y) * dy) / (dx * dx + dy * dy)
-			));
-			const snapped = pointOnEdge(edge, fraction);
-			const squaredDistance = (point.x - snapped.x) ** 2 + (point.y - snapped.y) ** 2;
+			const { points, length } = edgeCurve(edge);
+			for (let i = 0; i < points.length - 1; i++) {
+				const a = points[i];
+				const b = points[i + 1];
+				const dx = b.x - a.x;
+				const dy = b.y - a.y;
+				const segmentSquared = dx * dx + dy * dy || 1;
+				const f = Math.max(0, Math.min(1,
+					((point.x - a.x) * dx + (point.y - a.y) * dy) / segmentSquared
+				));
+				const snappedX = a.x + dx * f;
+				const snappedY = a.y + dy * f;
+				const squaredDistance = (point.x - snappedX) ** 2 + (point.y - snappedY) ** 2;
 
-			if (squaredDistance < nearestDistance) {
-				nearestDistance = squaredDistance;
-				nearest = { edgeIndex: index, fraction, ...snapped };
+				if (squaredDistance < nearestDistance) {
+					nearestDistance = squaredDistance;
+					const fraction = (a.length + Math.hypot(snappedX - a.x, snappedY - a.y)) / length;
+					nearest = { edgeIndex: index, fraction, x: snappedX, y: snappedY };
+				}
 			}
 		});
 
@@ -123,10 +213,7 @@
 	function getNetworkDistances(start) {
 		const distances = Object.fromEntries(Object.keys(nodes).map(node => [node, Infinity]));
 		const startEdge = edges[start.edgeIndex];
-		const startLength = Math.hypot(
-			nodes[startEdge.to].x - nodes[startEdge.from].x,
-			nodes[startEdge.to].y - nodes[startEdge.from].y
-		) / unitsPerKilometre;
+		const startLength = edgeLength(startEdge) / unitsPerKilometre;
 		distances[startEdge.from] = startLength * start.fraction;
 		distances[startEdge.to] = startLength * (1 - start.fraction);
 		const pending = [
@@ -145,10 +232,7 @@
 				else if (edge.to === current.node) neighbor = edge.from;
 				else return;
 
-				const length = Math.hypot(
-					nodes[edge.to].x - nodes[edge.from].x,
-					nodes[edge.to].y - nodes[edge.from].y
-				) / unitsPerKilometre;
+				const length = edgeLength(edge) / unitsPerKilometre;
 				const nextDistance = current.distance + length;
 				if (nextDistance < distances[neighbor]) {
 					distances[neighbor] = nextDistance;
@@ -162,9 +246,9 @@
 
 	function addReachableRoad(edge, node, fraction) {
 		if (fraction <= 0) return;
-		const start = nodes[node];
-		const end = pointOnEdge(edge, node === edge.from ? fraction : 1 - fraction);
-		reachableNetwork.append(pathElement('road-reachable', start, end));
+		const fromFraction = node === edge.from ? 0 : 1 - fraction;
+		const toFraction = node === edge.from ? fraction : 1;
+		reachableNetwork.append(pathElement('road-reachable', subPath(edge, fromFraction, toFraction)));
 	}
 
 	function update() {
@@ -180,16 +264,13 @@
 		reachableNetwork.replaceChildren();
 
 		edges.forEach((edge, index) => {
-			const length = Math.hypot(
-				nodes[edge.to].x - nodes[edge.from].x,
-				nodes[edge.to].y - nodes[edge.from].y
-			);
+			const length = edgeLength(edge);
 			const lengthInKilometres = length / unitsPerKilometre;
 			if (index === origin.edgeIndex) {
 				const reachableFraction = range / lengthInKilometres;
-				const start = pointOnEdge(edge, Math.max(0, origin.fraction - reachableFraction));
-				const end = pointOnEdge(edge, Math.min(1, origin.fraction + reachableFraction));
-				reachableNetwork.append(pathElement('road-reachable', start, end));
+				reachableNetwork.append(pathElement('road-reachable', subPath(edge,
+					Math.max(0, origin.fraction - reachableFraction),
+					Math.min(1, origin.fraction + reachableFraction))));
 			}
 			const fromFraction = Math.max(0, Math.min(1, (range - distances[edge.from]) / lengthInKilometres));
 			const toFraction = Math.max(0, Math.min(1, (range - distances[edge.to]) / lengthInKilometres));
@@ -264,7 +345,7 @@
 		});
 	});
 
-	origin = snapToRoad({ x: 548, y: 360 });
+	origin = snapToRoad({ x: 460, y: 230 });
 	map.setAttribute('tabindex', '0');
 	distance.disabled = false;
 	distance.addEventListener('input', update);

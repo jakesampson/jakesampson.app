@@ -100,18 +100,21 @@
 					<p class="map-keyboard-instructions" id="map-keyboard-instructions">Focus the map and use the arrow keys to move your starting point.</p>
 					<div class="map-visual">
 						<svg class="map-canvas" id="map" viewBox="0 0 600 400" role="application" aria-labelledby="map-svg-title" aria-describedby="map-instructions map-keyboard-instructions">
-							<title id="map-svg-title">A regional map of Queensland showing an electric vehicle range on major roads</title>
+							<title id="map-svg-title">A map of South East Queensland showing an electric vehicle range on major roads</title>
 							<rect width="600" height="400" fill="#eef0ed"/>
-							<path class="map-water" d="M408-10H610V410H580C574 393 575 379 567 366S562 347 554 337 550 320 542 310 537 293 527 282 521 263 511 250 507 234 497 221 493 204 484 192 479 175 469 163 460 148 452 136 444 121 435 109 428 93 418 80 414 62 410 48 407 28 408-10Z"/>
-							<path class="map-terrain" d="M16 21C62 3 99 10 126 36s51 24 74 9 44-12 57 4 14 39 1 54-41 22-62 31-31 31-51 38-41-4-55-19-40-18-60-8-34 2-47-10L-5 56Z"/>
-							<path class="map-terrain" d="M105 228c23-20 47-22 67-8s28 36 51 41 35-6 52 3 20 29 8 45-37 18-56 12-36-2-53 9-39 14-58 5-28-29-24-54 2-39 13-53Z"/>
-							<path class="map-terrain" d="M337 246c18-14 40-12 54 3s15 35 31 44 31 10 40 24 4 35-10 45-37 7-51-4-31-12-47-5-36 4-47-8-11-32 0-48 12-42 30-51Z"/>
+							<path class="map-water" d="M498-10 496 40 492 70 490 105 496 135 508 165 522 190 508 210 500 225 512 245 530 265 548 285 562 305 575 325 588 345 598 365 610 380 610-10Z"/>
+							<path class="map-terrain" d="M368 128c14-12 34-12 46-2s14 26 4 38-28 14-42 8-24-8-28-20 6-18 20-24Z"/>
+							<path class="map-terrain" d="M392 188c12-10 30-10 40 0s10 24 0 32-26 10-38 4-14-8-14-18 2-12 12-18Z"/>
+							<path class="map-terrain" d="M470 330c16-12 38-10 50 2s10 28-2 38-32 10-46 2-16-12-14-24 2-12 12-18Z"/>
+							<path class="map-terrain" d="M220 285c14-10 32-10 42 0s12 24 2 34-28 12-40 6-16-10-14-22 2-12 10-18Z"/>
 							<g class="map-boundaries" aria-hidden="true">
-								<path d="M0 354C125 350 232 358 352 354S501 350 600 358"/>
-								<path d="M0 354V400M352 354V400"/>
+								<path d="M0 372H600"/>
 							</g>
 							<g class="map-regions" aria-hidden="true">
-								<text x="246" y="376">QUEENSLAND</text>
+								<text x="330" y="364">SOUTH EAST QUEENSLAND</text>
+								<text x="330" y="392">NEW SOUTH WALES</text>
+								<text x="556" y="80">Pacific Ocean</text>
+								<text x="545" y="215">Moreton Bay</text>
 							</g>
 							<g class="map-compass" transform="translate(30 34)" aria-hidden="true">
 								<path d="M0-15 5 5 0 2-5 5Z"/>
@@ -120,36 +123,36 @@
 							<g id="road-network" class="road-network" aria-hidden="true"></g>
 							<g id="reachable-network" class="reachable-network" aria-hidden="true"></g>
 							<g class="map-cities" aria-hidden="true">
-								<g transform="translate(81 146)"><circle r="3"/><text x="8" y="4">Mount Isa</text></g>
-								<g transform="translate(282 247)"><circle r="3"/><text x="8" y="4">Longreach</text></g>
-								<g transform="translate(386 23)"><circle r="3"/><text x="8" y="4">Cairns</text></g>
-								<g transform="translate(408 91)"><circle r="3"/><text x="8" y="4">Townsville</text></g>
-								<g transform="translate(449 146)"><circle r="3"/><text x="8" y="4">Mackay</text></g>
-								<g transform="translate(480 218)"><circle r="3"/><text x="8" y="4">Rockhampton</text></g>
-								<g transform="translate(547 360)"><circle r="3"/><text x="-8" y="-9" text-anchor="end">Brisbane</text></g>
+								<g transform="translate(360 35)"><circle r="3"/><text x="20" y="4">Gympie</text></g>
+								<g transform="translate(470 105)"><circle r="3"/><text x="20" y="4">Sunshine Coast</text></g>
+								<g transform="translate(185 245)"><circle r="3"/><text x="20" y="4">Toowoomba</text></g>
+								<g transform="translate(390 255)"><circle r="3"/><text x="20" y="4">Ipswich</text></g>
+								<g transform="translate(460 230)"><circle r="3"/><text x="-20" y="-9" text-anchor="end">Brisbane</text></g>
+								<g transform="translate(560 315)"><circle r="3"/><text x="-20" y="4" text-anchor="end">Gold Coast</text></g>
+								<g transform="translate(205 350)"><circle r="3"/><text x="20" y="4">Warwick</text></g>
 							</g>
 							<g id="charging-stations" class="charging-stations" aria-hidden="true">
-								<g class="charging-station" data-name="Cape Charge Hub" data-node="cairns"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
-								<g class="charging-station" data-name="Tropical North FastCharge" data-node="townsville"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
-								<g class="charging-station" data-name="Whitsunday Power Stop" data-node="mackay"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
-								<g class="charging-station" data-name="Capricorn Coast Charge" data-node="rockhampton"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
-								<g class="charging-station" data-name="Burnett Highway Recharge" data-node="bundaberg"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
-								<g class="charging-station" data-name="Sunshine Coast Charge" data-node="gympie"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
+								<g class="charging-station" data-name="Gympie Charge" data-node="gympie"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
+								<g class="charging-station" data-name="Noosa Power Stop" data-node="noosa"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
+								<g class="charging-station" data-name="Sunshine Coast Charge" data-node="maroochydore"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
+								<g class="charging-station" data-name="Caboolture Charge" data-node="caboolture"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
+								<g class="charging-station" data-name="Brisbane City Charge" data-node="brisbane"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
+								<g class="charging-station" data-name="Ipswich EV Stop" data-node="ipswich"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
 								<g class="charging-station" data-name="Darling Downs EV Stop" data-node="toowoomba"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
-								<g class="charging-station" data-name="Maranoa Charge" data-node="roma"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
-								<g class="charging-station" data-name="Central West Charge" data-node="longreach"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
-								<g class="charging-station" data-name="Gulf Country Charge" data-node="cloncurry"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
-								<g class="charging-station" data-name="Winton Waypoint Charge" data-node="winton"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
-								<g class="charging-station" data-name="Barcaldine Outback Recharge" data-node="barcaldine"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
+								<g class="charging-station" data-name="Warwick Charge" data-node="warwick"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
+								<g class="charging-station" data-name="Gold Coast FastCharge" data-node="goldCoast"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
+								<g class="charging-station" data-name="Beaudesert Charge" data-node="beaudesert"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
+								<g class="charging-station" data-name="Dalby Charge" data-node="dalby"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
+								<g class="charging-station" data-name="Kingaroy Charge" data-node="kingaroy"><circle class="station-halo" r="17"/><circle class="station-marker" r="12"/><path class="station-bolt" d="M1-6-3 1h3l-1 5 5-8H1Z"/></g>
 							</g>
-							<g id="map-origin" class="map-origin" transform="translate(300 185)" aria-hidden="true">
+							<g id="map-origin" class="map-origin" transform="translate(460 230)" aria-hidden="true">
 								<circle class="map-origin-halo" r="12"/>
 								<circle class="map-origin-marker" r="8"/>
 								<path class="map-origin-car" d="M-4 1v-3l1-2h6l1 2v3M-4 0h8M-3 2v1m6-1v1"/>
 							</g>
-							<g class="map-scale" aria-hidden="true" transform="translate(24 366)">
-								<path d="M0 0V6M0 3H80M40 0V6M80 0V6"/>
-								<text x="0" y="-5">0</text><text x="80" y="-5">200 km</text>
+							<g class="map-scale" aria-hidden="true" transform="translate(24 352)">
+								<path d="M0 0V6M0 3H70M35 0V6M70 0V6"/>
+								<text x="0" y="-5">0</text><text x="70" y="-5">50 km</text>
 							</g>
 						</svg>
 					</div>
@@ -157,9 +160,9 @@
 						<span><i class="map-legend-line map-legend-road"></i> Road</span><span><i class="map-legend-line map-legend-reachable"></i> In range</span><span><i class="map-legend-charger">ϟ</i> Charging station</span>
 					</div>
 					<div class="map-controls">
-						<div class="map-control-heading"><label for="map-distance">Available driving range</label><output id="map-distance-value" for="map-distance">350 km</output></div>
-						<input type="range" id="map-distance" min="50000" max="600000" step="25000" value="350000" aria-valuetext="350 kilometres" disabled>
-						<div class="map-range-labels"><span>50 km</span><span>600 km</span></div>
+						<div class="map-control-heading"><label for="map-distance">Available driving range</label><output id="map-distance-value" for="map-distance">120 km</output></div>
+						<input type="range" id="map-distance" min="25000" max="300000" step="10000" value="120000" aria-valuetext="120 kilometres" disabled>
+						<div class="map-range-labels"><span>25 km</span><span>300 km</span></div>
 						<div class="map-result" id="map-result" role="status" aria-live="polite">Enable JavaScript to explore the EV map.</div>
 					</div>
 				</section>

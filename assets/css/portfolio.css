@@ -302,11 +302,11 @@ a:focus-visible {
 }
 
 .map-water {
-	fill: #b2d0d1;
+	fill: #aed6e8;
 }
 
 .map-terrain {
-	fill: #e2e8de;
+	fill: #d3e5c8;
 }
 
 .map-boundaries {
@@ -354,7 +354,7 @@ a:focus-visible {
 
 .road-segment {
 	fill: none;
-	stroke: #fffdf6;
+	stroke: #ffffff;
 	stroke-width: 7;
 	stroke-linecap: round;
 	stroke-linejoin: round;
@@ -365,30 +365,31 @@ a:focus-visible {
 }
 
 .road-segment.is-regional {
+	stroke: #c9c9c4;
 	stroke-width: 5.5;
 }
 
 .road-line {
 	fill: none;
-	stroke: #b4a78f;
+	stroke: #d8d8d2;
 	stroke-width: 1.5;
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
 
 .road-line.is-highway {
-	stroke: #67766c;
+	stroke: #f5a623;
 	stroke-width: 3.5;
 }
 
 .road-line.is-regional {
-	stroke: #a69e95;
+	stroke: #ffffff;
 	stroke-width: 1.8;
 }
 
 .road-reachable {
 	fill: none;
-	stroke: #80ae65;
+	stroke: #5f9e44;
 	stroke-width: 4;
 	stroke-linecap: round;
 	stroke-linejoin: round;
@@ -520,11 +521,11 @@ a:focus-visible {
 }
 
 .map-legend-road {
-	color: #b8aa91;
+	color: #f5a623;
 }
 
 .map-legend-reachable {
-	color: #80ae65;
+	color: #5f9e44;
 }
 
 .map-legend-charger {
@@ -1606,15 +1607,23 @@ body {
 }
 
 :root[data-theme="dark"] .road-segment {
-	stroke: #334138;
+	stroke: #2c3a30;
+}
+
+:root[data-theme="dark"] .road-segment.is-regional {
+	stroke: #42524a;
 }
 
 :root[data-theme="dark"] .road-line {
-	stroke: #8d8a76;
+	stroke: #7a7d72;
 }
 
 :root[data-theme="dark"] .road-line.is-highway {
-	stroke: #b2c2a8;
+	stroke: #f5a623;
+}
+
+:root[data-theme="dark"] .road-line.is-regional {
+	stroke: #e8e8e0;
 }
 
 :root[data-theme="dark"] .road-reachable {
